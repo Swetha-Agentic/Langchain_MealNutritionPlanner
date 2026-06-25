@@ -1,6 +1,6 @@
-# Email Humanizer - LangChain Single Agent Project
+# Nutrition Coach - LangChain Single Agent Project
 
-A beginner-friendly project that teaches you how to build a **single agent** using **LangChain + OpenAI**. The agent takes a brief email idea and generates a natural, human-sounding email.
+A beginner-friendly project that teaches you how to build a **single agent** using **LangChain + OpenAI**. The agent takes a user's dietary goal, restrictions, and daily calorie target, then creates a balanced weekly meal plan.
 
 ## What You'll Learn
 
@@ -13,22 +13,22 @@ A beginner-friendly project that teaches you how to build a **single agent** usi
 ## How It Works
 
 ```
-User's email idea
+User's dietary goal + restrictions + calorie target
        |
        v
-  [Agent thinks: "I need to draft an email first"]
+  [Agent thinks: "I need to analyze nutrition needs first"]
        |
        v
-  [Tool: draft_email] --> creates a formal, structured email
+  [Tool: analyze_nutrition_needs] --> creates a nutrition profile
        |
        v
-  [Agent thinks: "Now I should humanize this draft"]
+  [Agent thinks: "Now I should build the weekly meal plan"]
        |
        v
-  [Tool: humanize_email] --> rewrites it to sound natural and warm
+  [Tool: create_meal_plan] --> creates a 7-day meal plan
        |
        v
-  Final humanized email returned to user
+  Final weekly meal plan returned to user
 ```
 
 ## Prerequisites
@@ -85,64 +85,60 @@ OPENAI_API_KEY=sk-your-actual-key-here
 ## Run
 
 ```bash
-python email_humanizer.py
+python meal_and_nutrition_coach.py
 ```
 
 You'll see an interactive prompt:
 
 ```
 ============================================================
-  EMAIL HUMANIZER AGENT
-  Powered by LangChain + OpenAI
+  NUTRITION COACH AGENT
+  Balanced Meal Plan Builder
 ============================================================
 
-Describe the email you want to write, and the agent will
-create a natural, human-sounding email for you.
+Enter your dietary goal, restrictions, and daily calorie target.
+The agent will build a 7-day meal plan for you.
 
-Type 'quit' to exit.
-
-Your email idea:
+Type 'quit' at any prompt to exit.
 ```
 
-Type your email idea (e.g., `thank my team for finishing the project on time`) and the agent will generate a humanized email. You'll also see detailed logs showing the agent's reasoning and tool calls.
+Type your input (for example, `weight loss`, `vegetarian, no nuts`, `1800`) and the agent will generate a weekly meal plan. You'll also see logs showing the agent's reasoning and tool calls.
 
 ## Example
 
 **Input:**
 ```
-thank my team for finishing the project on time
+Dietary goal: weight loss
+Restrictions: vegetarian, no gluten
+Daily calorie target: 1800
 ```
 
 **Output:**
 ```
-Subject: Huge Thanks for Your Amazing Work on the Project!
+Day 1:
+- Breakfast: Greek yogurt parfait with berries and granola (400 kcal)
+- Lunch: Quinoa salad with chickpeas, spinach, and cherry tomatoes (500 kcal)
+- Snack: Apple slices with almond butter (200 kcal)
+- Dinner: Lentil curry with brown rice and steamed broccoli (700 kcal)
 
-Hey Team,
+Day 2:
+- Breakfast: Oatmeal with banana and chopped walnuts (400 kcal)
+- Lunch: Mediterranean chickpea wrap with hummus and veggies (500 kcal)
+- Snack: Carrot sticks with tzatziki (150 kcal)
+- Dinner: Veggie stir-fry with tofu and cauliflower rice (750 kcal)
 
-I hope you're all doing well! I just wanted to take a minute to say a big
-thank you for all the hard work you put into getting the project done on time.
-Your dedication and teamwork really made a difference, and I can't tell you
-how much I appreciate it.
-
-Each of you brought something special to the table, and I'm so proud to be
-part of such a talented group. Let's keep this momentum going and continue
-to achieve great things together!
-
-Thanks again for everything!
-
-Best,
-[Your Name]
+...and so on for 7 days.
 ```
 
 ## Project Structure
 
 ```
 .
-├── email_humanizer.py   # Main agent code (fully commented)
-├── requirements.txt     # Python dependencies
-├── .env.example         # API key template
-├── .gitignore           # Keeps secrets and venv out of git
-└── README.md            # This file
+├── meal_and_nutrition_coach.py  # Main agent code (fully commented)
+├── requirements.txt            # Python dependencies
+├── .env.example                # API key template
+├── .gitignore                  # Keeps secrets and venv out of git
+└── README.md                   # This file
 ```
 
 ## Tech Stack

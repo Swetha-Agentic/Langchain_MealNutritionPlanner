@@ -1,5 +1,5 @@
 # =============================================================
-# Requirements for LangChain Email Humanizer Agent
+# Requirements for LangChain Nutrition Coach Agent
 # =============================================================
 # langchain       - The core framework for building LLM applications
 # langchain-openai - OpenAI integration for LangChain
